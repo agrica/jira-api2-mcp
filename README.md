@@ -1,5 +1,14 @@
 # jira-api2-mcp
 
+[![ci](https://github.com/agrica/jira-api2-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/agrica/jira-api2-mcp/actions/workflows/ci.yml)
+[![release](https://github.com/agrica/jira-api2-mcp/actions/workflows/release.yml/badge.svg)](https://github.com/agrica/jira-api2-mcp/actions/workflows/release.yml)
+[![version](https://img.shields.io/github/v/release/agrica/jira-api2-mcp?include_prereleases&sort=semver)](https://github.com/agrica/jira-api2-mcp/releases)
+[![node](https://img.shields.io/badge/node-%3E%3D24.11-339933?logo=nodedotjs&logoColor=white)](package.json)
+[![typescript](https://img.shields.io/github/package-json/dependency-version/agrica/jira-api2-mcp/dev/typescript?logo=typescript&logoColor=white)](package.json)
+[![MCP SDK](https://img.shields.io/github/package-json/dependency-version/agrica/jira-api2-mcp/@modelcontextprotocol/server?label=MCP%20SDK)](https://github.com/modelcontextprotocol/typescript-sdk)
+[![lint: oxlint](https://img.shields.io/badge/lint-oxlint-32F3E9)](.oxlintrc.json)
+[![Dependabot](https://img.shields.io/badge/dependabot-auto--merge-025E8C?logo=dependabot)](.github/dependabot.yml)
+
 Serveur MCP (stdio) générique pour **Jira Software Server / Data Center 8.x** (REST API v2).
 
 > Les valeurs d'exemple de ce document sont **fictives** : `https://jira.example.com`, projet `DEMO`, ticket `DEMO-123`, utilisateur `jdoe`, champ `customfield_10001`, secret `JIRA_READONLY_PAT`. Remplacez-les par les vôtres, sans jamais les versionner si elles sont sensibles.
@@ -489,10 +498,12 @@ Si `JIRA_CI_ENABLED` ne vaut pas `true`, le job Jira est ignoré ; il l'est auss
 
 **Dependabot** (`.github/dependabot.yml`) ouvre chaque lundi des pull requests de mise à jour :
 
-- **npm** : la version épinglée est remplacée par la nouvelle (`versioning-strategy: increase`, les versions restent exactes) ; les mises à jour mineures et correctives des outils de développement sont regroupées dans une seule pull request, les dépendances d'exécution (`@modelcontextprotocol/server`, `zod`) arrivent séparément ;
+- **npm** : la version épinglée est remplacée par la nouvelle (`versioning-strategy: increase`, les versions restent exactes) ; le SDK MCP (`@modelcontextprotocol/server` et `client`) évolue dans une seule pull request, les mises à jour mineures et correctives des outils de développement sont regroupées dans une autre, `zod` arrive séparément ; `@types/node` reste sur la version majeure de Node.js utilisée (24) ;
 - **GitHub Actions** : les actions des workflows, regroupées.
 
-Ces pull requests n'exécutent que le job `static` (format, lint, types, tests, recherche de secrets), sans aucun secret. Relisez le journal des modifications d'une dépendance d'exécution avant de fusionner. Activez aussi les _Dependabot alerts_ et _security updates_ dans _Settings › Code security_ pour recevoir les alertes de vulnérabilité.
+Ces pull requests n'exécutent que le job `static` (format, lint, types, tests, recherche de secrets), sans aucun secret.
+
+**Fusion automatique.** Le workflow `.github/workflows/dependabot-automerge.yml` active l'auto-merge (squash) des pull requests Dependabot de version **corrective ou mineure** : GitHub les fusionne dès que le job `static` est vert, et les laisse ouvertes s'il échoue. Les versions **majeures** restent à relire et fusionner à la main (lisez le journal des modifications). Ce fonctionnement suppose, dans les réglages du dépôt, _Allow auto-merge_ activé et un ruleset sur `main` exigeant le check `static` (les administrateurs peuvent le contourner pour pousser directement). Activez aussi les _Dependabot alerts_ et _security updates_ dans _Settings › Code security_ pour recevoir les alertes de vulnérabilité.
 
 **Publier une version** (workflow `.github/workflows/release.yml`) :
 

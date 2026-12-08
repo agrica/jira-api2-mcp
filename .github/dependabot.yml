@@ -13,8 +13,15 @@ updates:
     commit-message:
       prefix: deps
       prefix-development: deps-dev
+    ignore:
+      # The types follow the Node.js major the project runs on (engines, CI: 24.x).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
-      # Tooling updates arrive together; runtime dependencies stay in separate PRs.
+      # The MCP SDK server (runtime) and client (tests) move together.
+      mcp-sdk:
+        patterns: ['@modelcontextprotocol/*']
+      # Tooling updates arrive together; other runtime dependencies stay in separate PRs.
       dev-tooling:
         dependency-type: development
         update-types: [minor, patch]
