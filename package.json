@@ -46,13 +46,13 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@modelcontextprotocol/client": "2.5.0",
+    "@modelcontextprotocol/client": "2.6.0",
     "@types/node": "24.19.5",
     "@vitest/coverage-v8": "5.1.2",
     "fast-xml-parser": "5.12.1",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
-    "typescript": "7.0.2",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "typescript": "7.1.2",
     "vitest": "5.1.2"
   },
   "engines": {
